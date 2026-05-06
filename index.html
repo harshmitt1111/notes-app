@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Notes App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">Assignment 3</p>
+        <h1>Simple Notes</h1>
+        <p>Sign up, log in, create notes, view notes, delete notes, and view your profile.</p>
+      </section>
+
+      <section class="grid">
+        <div class="panel auth-panel">
+          <div class="auth-tabs">
+            <button class="tab active" data-view="signup">Signup</button>
+            <button class="tab" data-view="login">Login</button>
+          </div>
+
+          <form id="signup-form" class="stack">
+            <h2>Create account</h2>
+            <input type="text" name="name" placeholder="Full name" required />
+            <input type="email" name="email" placeholder="Email address" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Signup</button>
+          </form>
+
+          <form id="login-form" class="stack hidden">
+            <h2>Welcome back</h2>
+            <input type="email" name="email" placeholder="Email address" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Login</button>
+          </form>
+        </div>
+
+        <div class="panel notes-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Profile</h2>
+              <p id="profile-text">No user logged in.</p>
+            </div>
+            <button id="logout-button" class="ghost hidden">Logout</button>
+          </div>
+
+          <form id="note-form" class="stack hidden">
+            <input type="text" name="title" placeholder="Note title" required />
+            <textarea name="content" rows="4" placeholder="Write your note here" required></textarea>
+            <button type="submit">Create Note</button>
+          </form>
+
+          <div>
+            <h2>Your Notes</h2>
+            <div id="notes-list" class="notes-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="note-template">
+      <article class="note-card">
+        <div class="panel-head">
+          <div>
+            <h3 class="note-title"></h3>
+            <small class="note-date"></small>
+          </div>
+          <button class="delete-btn">Delete</button>
+        </div>
+        <p class="note-content"></p>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

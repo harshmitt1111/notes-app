@@ -1,0 +1,140 @@
+:root {
+  --bg: #fcf5ef;
+  --panel: #fffdfa;
+  --ink: #2d1b12;
+  --muted: #7c5a4d;
+  --line: #ead7cb;
+  --accent: #be5b31;
+  --accent-soft: #fff1e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Verdana, Geneva, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at left top, rgba(190, 91, 49, 0.16), transparent 28%),
+    linear-gradient(180deg, #fffaf6, var(--bg));
+}
+
+.page {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.25rem;
+}
+
+.panel,
+.intro {
+  background: rgba(255, 253, 250, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 45px rgba(84, 42, 24, 0.1);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4vw, 3.8rem);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.auth-tabs,
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.stack,
+.notes-list {
+  display: grid;
+  gap: 1rem;
+}
+
+input,
+textarea,
+button {
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font: inherit;
+}
+
+input,
+textarea {
+  border: 1px solid var(--line);
+  background: white;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+button.ghost,
+.tab {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.tab.active {
+  background: var(--accent-soft);
+}
+
+.hidden {
+  display: none;
+}
+
+.note-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1rem;
+  background: white;
+}
+
+.note-content,
+#profile-text,
+.intro p:last-child {
+  color: var(--muted);
+}
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-tabs,
+  .panel-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
